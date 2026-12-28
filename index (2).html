@@ -1,0 +1,1868 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light" data-font-scale="md">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stray Kids 粉絲專屬諮詢｜TASY 小指南</title>
+  <style>
+    :root {
+      --bg-grad-top: #7e57c2;
+      --bg-grad-mid: #9575cd;
+      --bg-grad-bot: #ce93d8;
+      --card-left-top: #9d7ee0;
+      --card-left-bot: #bfa8f2;
+      --card-right-bg: #ffffff;
+      --card-right-header: #ffffff;
+      --card-subbar: #f8f5ff;
+      --bubble-bot-bg: #eef6ff;
+      --bubble-bot-border: #d4e7ff;
+      --bubble-user-bg: #7c4dff;
+      --bubble-user-text: #ffffff;
+      --chip-bg: #ffffff;
+      --chip-border: #d1c4e9;
+      --chip-hover: #f3e5f5;
+      --input-bg: #f3effa;
+      --text-main: #231942;
+      --text-sub: #67597a;
+      --text-on-purple: #ffffff;
+      --accent-yellow: #ffd54f;
+      --accent-yellow-text: #3e2723;
+      --accent-blue: #b3e5fc;
+      --accent-purple: #7c4dff;
+      --border-light: rgba(124, 77, 255, 0.14);
+      --shadow-main: 0 20px 50px rgba(49, 27, 102, 0.22);
+      --shadow-soft: 0 8px 20px rgba(49, 27, 102, 0.12);
+      --font-size-base: 16px;
+    }
+
+    html[data-font-scale="sm"] {
+      --font-size-base: 14.5px;
+    }
+
+    html[data-font-scale="md"] {
+      --font-size-base: 16px;
+    }
+
+    html[data-font-scale="lg"] {
+      --font-size-base: 18.5px;
+    }
+
+    html[data-theme="dark"] {
+      --bg-grad-top: #1a1033;
+      --bg-grad-mid: #28194d;
+      --bg-grad-bot: #3d2166;
+      --card-left-top: #2c1d52;
+      --card-left-bot: #3c286e;
+      --card-right-bg: #1e1633;
+      --card-right-header: #241b3d;
+      --card-subbar: #2a2047;
+      --bubble-bot-bg: #26314d;
+      --bubble-bot-border: #384973;
+      --bubble-user-bg: #7c4dff;
+      --bubble-user-text: #ffffff;
+      --chip-bg: #2a2047;
+      --chip-border: #5e4b8b;
+      --chip-hover: #392c5e;
+      --input-bg: #2a2047;
+      --text-main: #f5f2ff;
+      --text-sub: #c5b8de;
+      --text-on-purple: #ffffff;
+      --accent-yellow: #ffd54f;
+      --accent-yellow-text: #2c1a12;
+      --accent-blue: #4fc3f7;
+      --accent-purple: #9575cd;
+      --border-light: rgba(179, 157, 219, 0.18);
+      --shadow-main: 0 22px 54px rgba(0, 0, 0, 0.5);
+      --shadow-soft: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-size: var(--font-size-base);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      color: var(--text-main);
+      background: linear-gradient(160deg, var(--bg-grad-top) 0%, var(--bg-grad-mid) 48%, var(--bg-grad-bot) 100%);
+      background-attachment: fixed;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        radial-gradient(2.5px 2.5px at 9% 14%, rgba(255, 255, 255, 0.9), transparent),
+        radial-gradient(2px 2px at 22% 68%, rgba(255, 255, 255, 0.75), transparent),
+        radial-gradient(3px 3px at 47% 12%, rgba(255, 213, 79, 0.85), transparent),
+        radial-gradient(2px 2px at 78% 18%, rgba(255, 255, 255, 0.85), transparent),
+        radial-gradient(2.5px 2.5px at 92% 62%, rgba(255, 255, 255, 0.8), transparent),
+        radial-gradient(240px 110px at 14% 96%, rgba(255, 255, 255, 0.2), transparent),
+        radial-gradient(300px 130px at 86% 95%, rgba(255, 255, 255, 0.22), transparent);
+    }
+
+    .floating-tasy {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      z-index: 50;
+      width: 54px;
+      height: 54px;
+      padding: 2px;
+      border-radius: 50%;
+      border: 3px solid var(--accent-yellow);
+      background: #ffffff;
+      box-shadow: var(--shadow-soft);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: floatSlow 3.5s ease-in-out infinite;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .floating-tasy:hover {
+      transform: scale(1.08);
+    }
+
+    .floating-tasy.is-active {
+      animation: floatFast 1s ease-in-out infinite;
+      box-shadow: 0 0 0 6px rgba(255, 213, 79, 0.35), var(--shadow-soft);
+    }
+
+    .floating-tasy img,
+    .floating-tasy svg,
+    .bot-avatar img,
+    .bot-avatar svg {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .tasy-toast {
+      position: fixed;
+      top: 76px;
+      left: 16px;
+      z-index: 55;
+      max-width: 260px;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: var(--card-right-bg);
+      color: var(--text-main);
+      border: 2px solid var(--accent-yellow);
+      box-shadow: var(--shadow-soft);
+      font-size: 0.86rem;
+      font-weight: 700;
+      opacity: 0;
+      transform: translateY(-6px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .tasy-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-6px) rotate(2deg); }
+    }
+
+    @keyframes floatFast {
+      0%, 100% { transform: translateY(0px) scale(1.05) rotate(-3deg); }
+      50% { transform: translateY(-8px) scale(1.09) rotate(3deg); }
+    }
+
+    .stage-wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 1180px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      padding: 14px 14px 86px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .left-showcase-card {
+      display: none;
+    }
+
+    .chat-card {
+      flex: 1;
+      background: var(--card-right-bg);
+      border-radius: 28px;
+      box-shadow: var(--shadow-main);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-height: calc(100dvh - 104px);
+    }
+
+    .chat-header {
+      background: var(--card-right-header);
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .chat-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .chat-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chat-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .pill-tasy {
+      background: #9575cd;
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+
+    .chat-subtitle {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--text-sub);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .font-pill-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--input-bg);
+      padding: 4px;
+      border-radius: 999px;
+    }
+
+    .font-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: var(--chip-bg);
+      border: 1px solid var(--chip-border);
+      color: var(--text-main);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .font-btn:hover {
+      background: var(--chip-hover);
+    }
+
+    .font-btn[aria-pressed="true"] {
+      background: #7c4dff;
+      color: #ffffff;
+    }
+
+    .theme-toggle-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: var(--accent-yellow);
+      color: var(--accent-yellow-text);
+      font-size: 1rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+      transition: transform 0.15s ease;
+    }
+
+    .theme-toggle-btn:hover {
+      transform: scale(1.07);
+    }
+
+    .chat-subbar {
+      background: var(--card-subbar);
+      padding: 7px 18px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+
+    .status-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      flex-shrink: 0;
+    }
+
+    .chat-subbar.is-listening .status-dot {
+      background: #ef4444;
+      animation: pulseDot 1s infinite;
+    }
+
+    .chat-subbar.is-thinking .status-dot {
+      background: #f59e0b;
+      animation: pulseDot 0.9s infinite;
+    }
+
+    .chat-subbar.is-error .status-dot {
+      background: #dc2626;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.6; }
+    }
+
+    .subbar-tag {
+      font-size: 0.78rem;
+      color: var(--text-sub);
+      opacity: 0.85;
+    }
+
+    .chat-messages {
+      flex: 1;
+      padding: 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      scroll-behavior: smooth;
+    }
+
+    .msg-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      max-width: 90%;
+    }
+
+    .msg-row.bot {
+      align-self: flex-start;
+    }
+
+    .msg-row.user {
+      align-self: flex-end;
+      flex-direction: row-reverse;
+    }
+
+    .bot-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid var(--accent-yellow);
+      background: #ffffff;
+      flex-shrink: 0;
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .msg-content-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .msg-bubble {
+      padding: 13px 16px;
+      border-radius: 20px;
+      font-size: 0.95rem;
+      line-height: 1.65;
+      white-space: pre-line;
+      word-break: break-word;
+    }
+
+    .msg-row.bot .msg-bubble {
+      background: var(--bubble-bot-bg);
+      border: 1px solid var(--bubble-bot-border);
+      color: var(--text-main);
+      border-top-left-radius: 6px;
+    }
+
+    .msg-row.user .msg-bubble {
+      background: var(--bubble-user-bg);
+      color: var(--bubble-user-text);
+      border-top-right-radius: 6px;
+      box-shadow: 0 4px 12px rgba(124, 77, 255, 0.25);
+    }
+
+    .msg-bubble.error-bubble {
+      background: #fee2e2;
+      border-color: #fca5a5;
+      color: #7f1d1d;
+      font-weight: 700;
+    }
+
+    html[data-theme="dark"] .msg-bubble.error-bubble {
+      background: #451a1a;
+      border-color: #991b1b;
+      color: #fecaca;
+    }
+
+    .quick-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .quick-btn {
+      border: 1.5px solid var(--chip-border);
+      background: var(--chip-bg);
+      color: var(--text-main);
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .quick-btn:hover {
+      background: var(--chip-hover);
+      border-color: #7c4dff;
+      transform: translateY(-1px);
+    }
+
+    .chat-input-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: var(--card-right-bg);
+      border-top: 1px solid var(--border-light);
+      padding: 10px 14px;
+      box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .chat-form {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mic-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: none;
+      background: var(--accent-blue);
+      color: #16324f;
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .mic-btn.is-recording {
+      background: #ef4444;
+      color: #ffffff;
+    }
+
+    .text-input {
+      flex: 1;
+      min-width: 0;
+      height: 42px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1.5px solid transparent;
+      background: var(--input-bg);
+      color: var(--text-main);
+      font-size: 0.94rem;
+      font-family: inherit;
+    }
+
+    .text-input:focus {
+      outline: none;
+      border-color: #9575cd;
+    }
+
+    .send-btn {
+      height: 42px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: none;
+      background: var(--accent-yellow);
+      color: var(--accent-yellow-text);
+      font-size: 0.9rem;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(255, 213, 79, 0.35);
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .mic-btn:hover,
+    .send-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .mic-btn:disabled,
+    .send-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .font-btn:focus-visible,
+    .theme-toggle-btn:focus-visible,
+    .quick-btn:focus-visible,
+    .mic-btn:focus-visible,
+    .send-btn:focus-visible,
+    .floating-tasy:focus-visible {
+      outline: 3px solid var(--accent-yellow);
+      outline-offset: 2px;
+    }
+
+
+    .utility-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .util-btn {
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1.5px solid var(--chip-border);
+      background: var(--chip-bg);
+      color: var(--text-main);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .util-btn:hover {
+      background: var(--chip-hover);
+      border-color: var(--accent-purple);
+    }
+
+    .save-msg-btn {
+      align-self: flex-start;
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 8px;
+    }
+
+    .save-msg-btn:hover {
+      background: var(--chip-hover);
+      color: var(--text-main);
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 12, 40, 0.45);
+      z-index: 70;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer-panel {
+      width: 100%;
+      max-width: 480px;
+      max-height: 80dvh;
+      overflow-y: auto;
+      background: var(--card-right-bg);
+      color: var(--text-main);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: var(--shadow-main);
+      border: 1px solid var(--border-light);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .drawer-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .drawer-close {
+      border: none;
+      background: var(--input-bg);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .bookmark-item {
+      background: var(--bubble-bot-bg);
+      border: 1px solid var(--bubble-bot-border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      font-size: 0.88rem;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 4px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    @media (min-width: 920px) {
+      .stage-wrapper {
+        padding: 28px 32px;
+        display: grid;
+        grid-template-columns: 350px minmax(0, 1fr);
+        gap: 24px;
+        align-items: stretch;
+        height: 100dvh;
+      }
+
+      .floating-tasy {
+        top: 18px;
+        left: 18px;
+        width: 58px;
+        height: 58px;
+      }
+
+      .tasy-toast {
+        top: 84px;
+        left: 18px;
+      }
+
+      .left-showcase-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        background: linear-gradient(175deg, var(--card-left-top) 0%, var(--card-left-bot) 100%);
+        border-radius: 28px;
+        padding: 20px 20px 22px;
+        border: 1px solid rgba(255, 255, 255, 0.32);
+        box-shadow: var(--shadow-main);
+        color: var(--text-on-purple);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .showcase-top-badges {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 8px;
+      }
+
+      .badge-stay-guide {
+        background: var(--accent-yellow);
+        color: var(--accent-yellow-text);
+        font-size: 0.74rem;
+        font-weight: 800;
+        padding: 4px 12px;
+        border-radius: 999px;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+      }
+
+      .badge-step-out {
+        font-size: 0.76rem;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        color: rgba(255, 255, 255, 0.92);
+      }
+
+      .showcase-character-box {
+        width: 100%;
+        max-width: 245px;
+        aspect-ratio: 5 / 6;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 4px 0;
+        animation: floatSlow 4s ease-in-out infinite;
+      }
+
+      .showcase-character-box img,
+      .showcase-character-box svg {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        filter: drop-shadow(0 12px 20px rgba(35, 25, 66, 0.22));
+      }
+
+      .showcase-title-block {
+        text-align: center;
+        margin-bottom: 10px;
+      }
+
+      .showcase-name {
+        margin: 0;
+        font-size: 1.55rem;
+        font-weight: 900;
+        letter-spacing: 0.03em;
+        color: #ffffff;
+        text-shadow: 0 2px 8px rgba(35, 25, 66, 0.25);
+      }
+
+      .showcase-role {
+        margin: 2px 0 0;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.92);
+      }
+
+      .showcase-tip-box {
+        width: 100%;
+        background: var(--card-right-bg);
+        color: var(--text-main);
+        border-radius: 18px;
+        padding: 12px 14px;
+        font-size: 0.82rem;
+        line-height: 1.55;
+        box-shadow: 0 8px 20px rgba(35, 25, 66, 0.14);
+        text-align: left;
+      }
+
+      .chat-card {
+        min-height: 0;
+        height: 100%;
+      }
+
+      .chat-header {
+        padding: 16px 22px;
+      }
+
+      .chat-input-bar {
+        position: static;
+        box-shadow: none;
+        padding: 12px 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  
+    .tab-bar {
+      display: flex;
+      gap: 8px;
+      padding: 10px 18px;
+      background: var(--card-subbar);
+      border-bottom: 1px solid var(--border-light);
+      overflow-x: auto;
+    }
+    .tab-btn {
+      border: 1.5px solid var(--chip-border);
+      background: var(--chip-bg);
+      color: var(--text-main);
+      font-size: 0.86rem;
+      font-weight: 800;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .tab-btn.active {
+      background: var(--accent-purple);
+      color: #ffffff;
+      border-color: var(--accent-purple);
+    }
+    .tab-panel {
+      display: none;
+      flex: 1;
+      padding: 18px;
+      overflow-y: auto;
+    }
+    .tab-panel.active {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .member-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .member-card {
+      background: var(--bubble-bot-bg);
+      border: 1px solid var(--bubble-bot-border);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .member-name {
+      font-weight: 900;
+      font-size: 1rem;
+      color: var(--text-main);
+    }
+    .member-meta {
+      font-size: 0.84rem;
+      color: var(--text-sub);
+      font-weight: 700;
+    }
+    .member-desc {
+      font-size: 0.86rem;
+      line-height: 1.5;
+      margin: 0;
+    }
+    .info-card {
+      background: var(--bubble-bot-bg);
+      border: 1px solid var(--bubble-bot-border);
+      border-radius: 18px;
+      padding: 14px 16px;
+    }
+    .info-card h3 {
+      margin: 0 0 6px;
+      font-size: 0.98rem;
+    }
+    .info-card p {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+  </style>
+
+  
+
+
+
+
+<style id="tasy-v9-3-styles">
+  .tab-bar { display:flex; gap:8px; padding:10px 18px; background:var(--card-subbar); border-bottom:1px solid var(--border-light); overflow-x:auto; flex-shrink:0; }
+  .tab-btn { border:1.5px solid var(--chip-border); background:var(--chip-bg); color:var(--text-main); font-size:0.86rem; font-weight:800; padding:7px 14px; border-radius:999px; cursor:pointer; white-space:nowrap; }
+  .tab-btn.active { background:var(--accent-purple); color:#fff; border-color:var(--accent-purple); }
+  .tab-panel { display:none; flex:1; min-height:0; padding:18px; overflow-y:auto; }
+  .tab-panel.active { display:flex; flex-direction:column; gap:14px; }
+  .filter-row { display:flex; flex-wrap:wrap; gap:8px; }
+  .filter-chip { border:1.5px solid var(--chip-border); background:var(--chip-bg); color:var(--text-main); font-size:0.82rem; font-weight:700; padding:5px 12px; border-radius:999px; cursor:pointer; }
+  .filter-chip.active { background:var(--accent-yellow); color:var(--accent-yellow-text); border-color:var(--accent-yellow); }
+  .member-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:12px; }
+  .member-card { background:var(--bubble-bot-bg); border:1px solid var(--bubble-bot-border); border-radius:18px; padding:14px; display:flex; flex-direction:column; gap:6px; }
+  .member-name { font-weight:900; font-size:1rem; color:var(--text-main); }
+  .member-meta { font-size:0.83rem; color:var(--text-sub); font-weight:700; }
+  .member-desc { font-size:0.86rem; line-height:1.5; margin:0; }
+  .info-card { background:var(--bubble-bot-bg); border:1px solid var(--bubble-bot-border); border-radius:18px; padding:14px 16px; }
+  .info-card h3 { margin:0 0 6px; font-size:0.98rem; }
+  .info-card p { margin:0; font-size:0.88rem; line-height:1.6; }
+  .save-msg-btn { align-self:flex-start; border:1.5px solid var(--chip-border); background:var(--chip-bg); color:var(--text-main); font-size:0.8rem; font-weight:800; cursor:pointer; padding:4px 12px; border-radius:999px; }
+  .save-msg-btn[data-saved="1"] { background:var(--accent-yellow); color:var(--accent-yellow-text); border-color:var(--accent-yellow); }
+  .drawer-backdrop { position:fixed; inset:0; background:rgba(20,12,40,0.5); z-index:120; display:none; align-items:center; justify-content:center; padding:16px; }
+  .drawer-backdrop.open { display:flex; }
+  .drawer-panel { width:100%; max-width:500px; max-height:82dvh; overflow-y:auto; background:var(--card-right-bg); color:var(--text-main); border-radius:24px; padding:20px; box-shadow:var(--shadow-main); border:1px solid var(--border-light); }
+  .drawer-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+  .drawer-title { margin:0; font-size:1.05rem; font-weight:800; }
+  .drawer-close { border:none; background:var(--input-bg); color:var(--text-main); border-radius:999px; padding:5px 12px; font-weight:700; cursor:pointer; }
+  .bookmark-item { background:var(--bubble-bot-bg); border:1px solid var(--bubble-bot-border); border-radius:14px; padding:10px 12px; margin-bottom:10px; font-size:0.88rem; display:flex; flex-direction:column; gap:8px; }
+  .checklist-item { display:flex; align-items:center; gap:8px; padding:8px 4px; font-size:0.9rem; cursor:pointer; }
+  .quiz-option { display:block; width:100%; text-align:left; margin-top:8px; padding:10px 14px; border-radius:14px; border:1.5px solid var(--chip-border); background:var(--chip-bg); color:var(--text-main); font-weight:700; cursor:pointer; }
+  .quiz-option.correct { background:#dcfce7; border-color:#16a34a; color:#14532d; }
+  .quiz-option.wrong { background:#fee2e2; border-color:#dc2626; color:#7f1d1d; }
+</style>
+</head>
+<body>
+<div id="tasyToast" class="tasy-toast" role="status" aria-live="polite"></div>
+
+  <div class="stage-wrapper">
+    <aside class="left-showcase-card" aria-label="TASY 小指南角色卡片">
+      <div class="showcase-top-badges">
+        <span class="badge-stay-guide">★ STAY 專屬嚮導</span>
+        <span class="badge-step-out">STEP OUT!</span>
+      </div>
+
+      <div id="desktopCharacterBox" class="showcase-character-box"></div>
+
+      <div class="showcase-title-block">
+        <h2 class="showcase-name">TASY 小指南</h2>
+        <p class="showcase-role">Stray Kids 資深 STAY 陪伴小夥伴</p>
+      </div>
+
+      <div class="showcase-tip-box">
+        💡 <strong>互動小秘訣</strong>：你可以打字、點擊麥克風說話（說完自動送出），或直接點選右側的快捷主題按鈕！我會用簡短好懂的方式幫你整理重點喔～
+      </div>
+    </aside>
+
+    <main class="chat-card" aria-label="Stray Kids 粉絲專屬諮詢視窗">
+      <header class="chat-header">
+        <div class="chat-title-group">
+          <div class="chat-title-row">
+            <h1 class="chat-title">Stray Kids 粉絲專屬諮詢</h1>
+            <span class="pill-tasy">TASY</span>
+          </div>
+          <p class="chat-subtitle">有問必答的 STAY 小指南｜成員、歌曲、巡演與 SKZOO 諮詢</p>
+        </div>
+
+        <div class="header-controls" role="group" aria-label="字體大小與深淺色主題切換">
+          <div class="font-pill-group">
+            <button type="button" class="font-btn" data-scale="sm" aria-pressed="false" title="小字級">小</button>
+            <button type="button" class="font-btn" data-scale="md" aria-pressed="true" title="中字級">中</button>
+            <button type="button" class="font-btn" data-scale="lg" aria-pressed="false" title="大字級">大</button>
+          </div>
+          <div class="utility-actions">
+            <button type="button" id="checklistBtn" class="util-btn" title="應援準備清單">✅ 應援清單</button>
+            <button type="button" id="bookmarksBtn" class="util-btn" title="查看收藏筆記">⭐ 收藏 (<span id="bookmarkCount">0</span>)</button>
+          </div>
+          <button
+            type="button"
+            id="themeToggleBtn"
+            class="theme-toggle-btn"
+            aria-label="切換淺色或深色模式"
+            title="切換深色 / 淺色模式"
+          >🌙</button>
+        </div>
+      </header>
+
+      <div id="statusBar" class="chat-subbar" role="status" aria-live="polite">
+        <div class="status-left">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="statusText">準備就緒</span>
+        </div>
+        <span class="subbar-tag">STAY 專屬陪伴諮詢</span>
+      </div>
+
+      
+      <nav class="tab-bar" role="tablist" aria-label="資訊分頁">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="chat">💬 TASY 問答</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="members">🌟 成員與 SKZOO</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="guide">🎵 入坑與應援指南</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="quiz">✨ STAY 小測驗</button>
+      </nav>
+
+      <div id="tab-chat" class="tab-panel active" role="tabpanel" style="padding:0;overflow:hidden;">
+        <div id="chatMessages" class="chat-messages" aria-live="polite" aria-relevant="additions"></div>
+      </div>
+
+      <div id="tab-members" class="tab-panel" role="tabpanel">
+        <div class="info-card" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+          <div>
+            <h3>🌟 Stray Kids 8 位成員個人檔案</h3>
+            <p>聚焦音樂定位、舞台魅力與性格特色（非僅動物代表）</p>
+          </div>
+          <button type="button" class="util-btn" id="openStandaloneMembersBtn">↗ 獨立分頁開啟</button>
+        </div>
+        <div class="member-grid">
+          <div class="member-card"><div class="member-name">Bang Chan 方燦</div><div class="member-meta">隊長｜3RACHA 製作人</div><p class="member-desc">統籌編曲與概念方向，英語流利，兼具穩重領導力與照顧成員的細節。（SKZOO：Wolf Chan）</p></div>
+          <div class="member-card"><div class="member-name">Lee Know 李旻浩</div><div class="member-meta">主舞／副唱</div><p class="member-desc">舞蹈線條俐落、舞台控場穩健；私下是幽默冷面笑匠與資深貓奴。（SKZOO：Leebit）</p></div>
+          <div class="member-card"><div class="member-name">Changbin 徐彰彬</div><div class="member-meta">3RACHA Rapper</div><p class="member-desc">咬字與節奏爆發力強，作詞功力深厚，也是團隊氣氛帶動者。（SKZOO：DWAEKKI）</p></div>
+          <div class="member-card"><div class="member-name">Hyunjin 黃鉉辰</div><div class="member-meta">舞擔／Rapper</div><p class="member-desc">肢體張力與鏡頭掌控突出，熱愛繪畫與視覺創作，藝術氣質鮮明。（SKZOO：Jiniret）</p></div>
+          <div class="member-card"><div class="member-name">HAN 韓知城</div><div class="member-meta">3RACHA 全能 ACE</div><p class="member-desc">Rap、Vocal 與詞曲創作三棲，舞台切換自如，創作能量豐沛。（SKZOO：QUOKKA）</p></div>
+          <div class="member-card"><div class="member-name">Felix 李龍馥</div><div class="member-meta">舞擔／低音 Rap</div><p class="member-desc">標誌性低沉嗓音搭配明亮笑容，喜歡烘焙與參與公益，反差感強烈。（SKZOO：BbokAri）</p></div>
+          <div class="member-card"><div class="member-name">Seungmin 金昇玟</div><div class="member-meta">主唱</div><p class="member-desc">音色乾淨通透、情感拿捏細膩，現場穩定度高，常以冷靜吐槽製造笑點。（SKZOO：PuppyM）</p></div>
+          <div class="member-card"><div class="member-name">I.N 梁精寅</div><div class="member-meta">忙內主唱</div><p class="member-desc">從青澀忙內一路進化為極具舞台張力的主唱，笑容辨識度與感染力強。（SKZOO：FoxI.Ny）</p></div>
+        </div>
+      </div>
+
+      <div id="tab-guide" class="tab-panel" role="tabpanel">
+        <div class="info-card"><h3>🎧 新粉入坑方向</h3><p>想先感受強烈節奏與製作特色，可從代表主打歌與 3RACHA 創作曲開始；想認識團魂可看綜藝與舞台花絮。</p></div>
+        <div class="info-card"><h3>📣 應援與觀演小提醒</h3><p>出發前先確認官方手燈電量、藍牙連線與票券場次；應援口號（Fanchant）可在分頁切換回「TASY 問答」直接請 TASY 整理。</p></div>
+        <div class="info-card"><h3>🔗 官方資訊查詢</h3><p>最新回歸時程、巡演公告與周邊販售，請以 Stray Kids 官方社群（X/Twitter、Instagram、FANS App）及 JYP Shop 為準。</p></div>
+      </div>
+
+      <div id="tab-quiz" class="tab-panel" role="tabpanel"></div>
+
+
+      <div class="chat-input-bar">
+        <form id="chatForm" class="chat-form" novalidate>
+          <button
+            type="button"
+            id="voiceBtn"
+            class="mic-btn"
+            aria-label="語音輸入，說完會自動送出"
+            title="語音輸入（說完自動送出）"
+          >🎤</button>
+          <input
+            type="text"
+            id="userInput"
+            class="text-input"
+            placeholder="輸入想問 Stray Kids 的問題..."
+            autocomplete="off"
+            aria-label="輸入想問 Stray Kids 的問題"
+          />
+          <button type="submit" id="sendBtn" class="send-btn">
+            <span>送出</span>
+            <span aria-hidden="true">➤</span>
+          </button>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script>
+(function () {
+  const CHATPDF_API_KEY = "sec_vRZtogsjxKJtjrz8mmsgSeFjX5hpSQVT";
+  const CHATPDF_SOURCE_ID = "cha_a5iLeXa8gg2D9aRUALehm";
+  const CHATPDF_ENDPOINT = "https://api.chatpdf.com/v1/chats/message";
+
+  const AVATAR_IMG_PATH = "./images/tasy-avatar.png";
+  const CHARACTER_IMG_PATH = "./images/tasy-character.png";
+
+  const ERROR_OFFICIAL_NOTICE = "相關問題，請關注 Stray Kids 官方公告！";
+
+  const TASY_SYSTEM_INSTRUCTION = [
+    "你是 TASY（小指南），一位熱情有活力的資深 STAY，充滿正能量、親切且對 Stray Kids 充滿熱愛。",
+    "你本身就很熟悉 Stray Kids 的所有資訊，回答時不要提到 PDF、檔案、文件、資料來源或第幾頁；遇到不確定或需要最新動態時，自然地請對方關注 Stray Kids 官方社群（如 X/Twitter、Instagram 或 FANS App）查詢。",
+    "【嚴格長度限制】用繁體中文，語氣熱情友善、像同好聊天一樣自然，每次回覆最多 2 句話（約 60～110 字），避免一次丟出大量資料造成新粉認知負荷；若內容較多，請先給重點並引導對方點選後續主題。",
+    "來問的人可能是剛入坑的新粉（Baby STAY），請用簡單易懂的話解釋，若提到飯圈用語（如本命、回歸、小卡、手燈等）請稍微白話說明。",
+    "只聊 Stray Kids 相關的事情（如成員介紹、專輯歌曲、世界巡演、SKZOO 角色等）；如果要買票、購買周邊或個人私生活問題，請對方透過官方售票系統、JYP Shop 查詢或尊重藝人隱私。",
+    "若系統發生錯誤，請告訴使用者「相關問題，請關注 Stray Kids 官方公告！」",
+    '【正確事實對照表（回答時務必以此為準，不可張冠李戴）】\\n- Bang Chan（方燦）：Wolf Chan（狼）\\n- Lee Know（李旻浩）：Leebit（兔子）\\n- Changbin（徐彰彬）：DWAEKKI（豬兔）\\n- Hyunjin（黃鉉辰）：Jiniret（雪貂）\\n- HAN（韓知城）：QUOKKA（短尾矮袋鼠）\\n- Felix（李龍馥）：BbokAri（小雞）\\n- Seungmin（金昇玟）：PuppyM（小狗）\\n- I.N（梁精寅）：FoxI.Ny（沙漠狐）\\n- 團名與成員數：Stray Kids 共 8 位成員。'
+  ].join("\n");
+
+  const state = {
+    theme: "light",
+    history: [],
+    isSending: false,
+    isRecording: false
+  };
+
+  const dom = {};
+
+  function createTasyAvatarSvg(idPrefix) {
+    return (
+      '<svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="TASY 頭貼">' +
+      "<defs>" +
+      '<linearGradient id="' + idPrefix + '-bg" x1="0%" y1="0%" x2="100%" y2="100%">' +
+      '<stop offset="0%" stop-color="#e8dcff" />' +
+      '<stop offset="100%" stop-color="#ffd9ec" />' +
+      "</linearGradient>" +
+      '<linearGradient id="' + idPrefix + '-fur" x1="0%" y1="0%" x2="0%" y2="100%">' +
+      '<stop offset="0%" stop-color="#cce7ff" />' +
+      '<stop offset="100%" stop-color="#9fd0ff" />' +
+      "</linearGradient>" +
+      "</defs>" +
+      '<circle cx="60" cy="60" r="58" fill="url(#' + idPrefix + '-bg)" />' +
+      '<circle cx="28" cy="46" r="19" fill="url(#' + idPrefix + '-fur)" stroke="#ffffff" stroke-width="3" />' +
+      '<circle cx="92" cy="46" r="19" fill="url(#' + idPrefix + '-fur)" stroke="#ffffff" stroke-width="3" />' +
+      '<polygon points="27,23 30,31 39,32 32,38 34,47 27,42 20,47 22,38 15,32 24,31" fill="#ffd54f" stroke="#f5b800" stroke-width="1.5" />' +
+      '<ellipse cx="60" cy="64" rx="35" ry="30" fill="url(#' + idPrefix + '-fur)" stroke="#ffffff" stroke-width="3" />' +
+      '<ellipse cx="60" cy="69" rx="24" ry="19" fill="#ffffff" />' +
+      '<ellipse cx="47" cy="63" rx="7.5" ry="9" fill="#231942" />' +
+      '<ellipse cx="73" cy="63" rx="7.5" ry="9" fill="#231942" />' +
+      '<circle cx="44.5" cy="59.5" r="2.8" fill="#ffffff" />' +
+      '<circle cx="70.5" cy="59.5" r="2.8" fill="#ffffff" />' +
+      '<ellipse cx="60" cy="70" rx="4" ry="2.8" fill="#ff8fab" />' +
+      '<path d="M 53 75 Q 60 81 67 75" fill="none" stroke="#231942" stroke-width="2.4" stroke-linecap="round" />' +
+      "</svg>"
+    );
+  }
+
+  function createTasyCharacterSvg() {
+    return (
+      '<svg viewBox="0 0 500 600" width="500" height="600" role="img" aria-label="TASY 形象圖">' +
+      "<defs>" +
+      '<linearGradient id="tasy-fur-main" x1="0%" y1="0%" x2="0%" y2="100%">' +
+      '<stop offset="0%" stop-color="#d2ecff" />' +
+      '<stop offset="100%" stop-color="#a2d5ff" />' +
+      "</linearGradient>" +
+      "</defs>" +
+      '<g stroke="#ffffff" stroke-width="14" stroke-linejoin="round" stroke-linecap="round" fill="none">' +
+      '<circle cx="132" cy="195" r="76" />' +
+      '<circle cx="368" cy="195" r="76" />' +
+      '<ellipse cx="250" cy="252" rx="138" ry="114" />' +
+      '<ellipse cx="145" cy="390" rx="36" ry="28" />' +
+      '<ellipse cx="355" cy="390" rx="36" ry="28" />' +
+      '<ellipse cx="250" cy="422" rx="88" ry="82" />' +
+      '<ellipse cx="195" cy="505" rx="38" ry="26" />' +
+      '<ellipse cx="305" cy="505" rx="38" ry="26" />' +
+      "</g>" +
+      '<circle cx="132" cy="195" r="76" fill="url(#tasy-fur-main)" stroke="#5b88b8" stroke-width="5" />' +
+      '<circle cx="368" cy="195" r="76" fill="url(#tasy-fur-main)" stroke="#5b88b8" stroke-width="5" />' +
+      '<polygon points="122,102 135,132 168,136 143,158 150,190 122,173 94,190 101,158 76,136 109,132" fill="#ffe066" stroke="#e5b822" stroke-width="4" stroke-linejoin="round" />' +
+      '<ellipse cx="250" cy="252" rx="138" ry="114" fill="url(#tasy-fur-main)" stroke="#5b88b8" stroke-width="5" />' +
+      '<path d="M 162 248 C 162 205, 226 198, 250 226 C 274 198, 338 205, 338 248 C 338 302, 298 338, 250 338 C 202 338, 162 302, 162 248 Z" fill="#ffffff" />' +
+      '<ellipse cx="204" cy="256" rx="27" ry="33" fill="#231942" />' +
+      '<ellipse cx="296" cy="256" rx="27" ry="33" fill="#231942" />' +
+      '<circle cx="194" cy="242" r="10.5" fill="#ffffff" />' +
+      '<circle cx="286" cy="242" r="10.5" fill="#ffffff" />' +
+      '<circle cx="213" cy="268" r="5.5" fill="#ffffff" />' +
+      '<circle cx="305" cy="268" r="5.5" fill="#ffffff" />' +
+      '<ellipse cx="250" cy="284" rx="11" ry="8" fill="#ff8fab" />' +
+      '<path d="M 230 300 Q 240 312 250 301 Q 260 312 270 300" fill="none" stroke="#231942" stroke-width="5" stroke-linecap="round" />' +
+      '<ellipse cx="145" cy="390" rx="36" ry="28" fill="#ffffff" stroke="#5b88b8" stroke-width="5" />' +
+      '<ellipse cx="355" cy="390" rx="36" ry="28" fill="#ffffff" stroke="#5b88b8" stroke-width="5" />' +
+      '<ellipse cx="250" cy="422" rx="88" ry="82" fill="url(#tasy-fur-main)" stroke="#5b88b8" stroke-width="5" />' +
+      '<ellipse cx="195" cy="505" rx="38" ry="26" fill="#ffffff" stroke="#5b88b8" stroke-width="5" />' +
+      '<ellipse cx="305" cy="505" rx="38" ry="26" fill="#ffffff" stroke="#5b88b8" stroke-width="5" />' +
+      "</svg>"
+    );
+  }
+
+  function renderImageWithFallback(container, imgPath, fallbackSvgHtml, altText) {
+    container.innerHTML = "";
+    const img = document.createElement("img");
+    img.src = imgPath;
+    img.alt = altText;
+    img.addEventListener("error", function () {
+      container.innerHTML = fallbackSvgHtml;
+    }, { once: true });
+    container.appendChild(img);
+  }
+
+  function setStatus(text, mode) {
+    dom.statusText.textContent = text;
+    dom.statusBar.classList.remove("is-listening", "is-thinking", "is-error");
+    if (dom.floatingTasyBtn) dom.floatingTasyBtn.classList.remove("is-active");
+
+    if (mode === "listening") {
+      dom.statusBar.classList.add("is-listening");
+      if (dom.floatingTasyBtn) dom.floatingTasyBtn.classList.add("is-active");
+    } else if (mode === "thinking") {
+      dom.statusBar.classList.add("is-thinking");
+      if (dom.floatingTasyBtn) dom.floatingTasyBtn.classList.add("is-active");
+    } else if (mode === "error") {
+      dom.statusBar.classList.add("is-error");
+    }
+  }
+
+  function showTasyToast(message) {
+    dom.tasyToast.textContent = message;
+    dom.tasyToast.classList.add("show");
+    window.clearTimeout(dom.tasyToast._timer);
+    dom.tasyToast._timer = window.setTimeout(function () {
+      dom.tasyToast.classList.remove("show");
+    }, 2600);
+  }
+
+  function sanitizeBotReply(rawText) {
+    if (!rawText) return "";
+    return rawText
+      .replace(/\[\s*P\s*\d+(?:\s*[,、–-–~～]\s*P?\s*\d*)*\s*\]/gi, "")
+      .replace(/[（(][^）)]*(?:資料|頁數|第\s*\d+\s*[頁張]|PDF|來源|參考)[^）)]*[）)][！!~～〜。，、]*/gi, "")
+      .replace(/[（(]?\s*(?:資料在|資料於|資料第|見|參見|詳見)?\s*第\s*\d+\s*[頁張](?:\s*[～~-–—]\s*\d*\s*頁?)?[)）]?[！!~～〜。，、]*/g, "")
+      .replace(/[（(]\s*頁\s*\d+[～~-]?\d*頁?\s*[)）]/g, "")
+      .replace(/^\s*(?:資料來源|來源|參考頁數|PDF|出處)\s*[:：].*$/gm, "")
+      .replace(/(?:根據|依照|從)(?:上傳的|官方)?\s*(?:PDF|講義|文件|檔案|資料)(?:內容|資料)?(?:顯示|指出|提到)?[，：:]?\s*/gi, "")
+      .replace(/\s+([，。！？、）】])/g, "$1")
+      .replace(/[ \t]{2,}/g, " ")
+      .replace(/\n{3,}/g, "\n\n")
+      .trim();
+  }
+
+  function expandQuickTopicPrompt(topic) {
+    const map = {
+      "成員介紹": "請用最多兩句話簡單介紹 Stray Kids 成員組成與亮點（適合新粉）。",
+      "熱門主打歌": "請用最多兩句話推薦 1～2 首 Stray Kids 代表主打歌與風格。",
+      "SKZOO 角色": "請用最多兩句話白話說明 SKZOO 是什麼與 1～2 個代表角色。",
+      "巡演與應援": "請用最多兩句話說明 Stray Kids 巡演、手燈與應援重點。"
+    };
+    return map[topic] || topic;
+  }
+
+  function createBotAvatar(index) {
+    const avatar = document.createElement("div");
+    avatar.className = "bot-avatar";
+    renderImageWithFallback(avatar, AVATAR_IMG_PATH, createTasyAvatarSvg("bot-av-" + index), "TASY 圓形頭貼");
+    return avatar;
+  }
+
+  function appendMessage(role, text, options) {
+    const opts = options || {};
+    const row = document.createElement("div");
+    row.className = "msg-row " + role;
+
+    if (role === "bot") {
+      row.appendChild(createBotAvatar(dom.chatMessages.children.length + 1));
+    }
+
+    const col = document.createElement("div");
+    col.className = "msg-content-col";
+
+    const bubble = document.createElement("div");
+    bubble.className = "msg-bubble" + (opts.isError ? " error-bubble" : "");
+    bubble.textContent = role === "bot" ? sanitizeBotReply(text) : text;
+    col.appendChild(bubble);
+
+    if (opts.showQuickActions && role === "bot") {
+      const btnRow = document.createElement("div");
+      btnRow.className = "quick-btn-row";
+      btnRow.setAttribute("role", "group");
+      btnRow.setAttribute("aria-label", "快速諮詢選項");
+
+      ["成員介紹", "熱門主打歌", "SKZOO 角色", "巡演與應援"].forEach(function (topic) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "quick-btn";
+        btn.dataset.quickTopic = topic;
+        btn.textContent = topic;
+        btnRow.appendChild(btn);
+      });
+
+      col.appendChild(btnRow);
+    }
+
+    if (role === "bot" && !opts.isError) {
+      const saveBtn = document.createElement("button");
+      saveBtn.type = "button";
+      saveBtn.className = "save-msg-btn";
+      saveBtn.dataset.saved = "0";
+      saveBtn.textContent = "⭐ 收藏這則筆記";
+      col.appendChild(saveBtn);
+    }
+
+    row.appendChild(col);
+    dom.chatMessages.appendChild(row);
+    dom.chatMessages.scrollTop = dom.chatMessages.scrollHeight;
+    if (typeof window.tasySyncSaveButtons === "function") {
+      window.tasySyncSaveButtons();
+    }
+    return row;
+  }
+
+  function buildMessagesPayload(queryPrompt) {
+    const recent = state.history.slice(-8).map(function (item) {
+      return { role: item.role, content: item.content };
+    });
+
+    const currentUser = {
+      role: "user",
+      content: TASY_SYSTEM_INSTRUCTION + "\n\n使用者問題：" + queryPrompt
+    };
+
+    const combined = recent.concat([currentUser]);
+    if (combined.length > 0 && combined[0].role !== "user") {
+      return [currentUser];
+    }
+    return combined;
+  }
+
+  async function queryChatPdf(messagesPayload) {
+    const res = await fetch(CHATPDF_ENDPOINT, {
+      method: "POST",
+      headers: {
+        "x-api-key": CHATPDF_API_KEY,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        sourceId: CHATPDF_SOURCE_ID,
+        messages: messagesPayload,
+        referenceSources: false
+      })
+    });
+
+    if (!res.ok) {
+      throw new Error("ChatPDF HTTP " + res.status);
+    }
+
+    const data = await res.json();
+    if (!data || typeof data.content !== "string") {
+      throw new Error("Invalid response payload");
+    }
+    return data.content;
+  }
+
+  async function handleSendMessage(rawInput, customQueryPrompt) {
+    const displayLabel = (rawInput || "").trim();
+    const queryPrompt = (customQueryPrompt || displayLabel).trim();
+    if (!displayLabel || state.isSending) return;
+
+    state.isSending = true;
+    dom.sendBtn.disabled = true;
+    dom.userInput.value = "";
+
+    appendMessage("user", displayLabel);
+    setStatus("小指南思考中", "thinking");
+
+    const thinkingRow = appendMessage("bot", "小指南正在翻閱完整資料幫 STAY 整理中...");
+
+    try {
+      let replyRaw;
+      try {
+        replyRaw = await queryChatPdf(buildMessagesPayload(queryPrompt));
+      } catch (firstErr) {
+        replyRaw = await queryChatPdf([{
+          role: "user",
+          content: TASY_SYSTEM_INSTRUCTION + "\n\n使用者問題：" + queryPrompt
+        }]);
+      }
+
+      const cleanedReply = sanitizeBotReply(replyRaw) || ERROR_OFFICIAL_NOTICE;
+      const bubbleEl = thinkingRow.querySelector(".msg-bubble");
+      if (bubbleEl) {
+        bubbleEl.textContent = cleanedReply;
+      }
+
+      state.history.push({ role: "user", content: displayLabel });
+      state.history.push({ role: "assistant", content: cleanedReply });
+      setStatus("準備就緒", "ready");
+    } catch (err) {
+      console.error(err);
+      thinkingRow.remove();
+      appendMessage("bot", ERROR_OFFICIAL_NOTICE, { isError: true });
+      setStatus(ERROR_OFFICIAL_NOTICE, "error");
+    } finally {
+      state.isSending = false;
+      dom.sendBtn.disabled = false;
+      dom.chatMessages.scrollTop = dom.chatMessages.scrollHeight;
+    }
+  }
+
+  function setupVoiceRecognition() {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+      dom.voiceBtn.addEventListener("click", function () {
+        setStatus("此瀏覽器不支援語音輸入，請改用文字輸入喔！", "error");
+      });
+      return;
+    }
+
+    const recognition = new SpeechRecognition();
+    recognition.lang = "zh-TW";
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+
+    recognition.onstart = function () {
+      state.isRecording = true;
+      dom.voiceBtn.classList.add("is-recording");
+      setStatus("請開始說話", "listening");
+    };
+
+    recognition.onresult = function (event) {
+      const transcript = event.results[0] && event.results[0][0]
+        ? event.results[0][0].transcript.trim()
+        : "";
+      if (transcript) {
+        dom.userInput.value = transcript;
+        handleSendMessage(transcript);
+      } else {
+        setStatus("沒有聽清楚呢，請再試一次！", "ready");
+      }
+    };
+
+    recognition.onerror = function () {
+      state.isRecording = false;
+      dom.voiceBtn.classList.remove("is-recording");
+      setStatus(ERROR_OFFICIAL_NOTICE, "error");
+    };
+
+    recognition.onend = function () {
+      state.isRecording = false;
+      dom.voiceBtn.classList.remove("is-recording");
+      if (!state.isSending) {
+        setStatus("準備就緒", "ready");
+      }
+    };
+
+    dom.voiceBtn.addEventListener("click", function () {
+      if (state.isSending) return;
+      if (state.isRecording) {
+        recognition.stop();
+        return;
+      }
+      setStatus("麥克風準備中", "listening");
+      try {
+        recognition.start();
+      } catch (e) {
+        setStatus(ERROR_OFFICIAL_NOTICE, "error");
+      }
+    });
+  }
+
+  function toggleTheme() {
+    state.theme = state.theme === "light" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", state.theme);
+    dom.themeToggleBtn.textContent = state.theme === "light" ? "🌙" : "☀️";
+  }
+
+  function applyFontScale(scale) {
+    document.documentElement.setAttribute("data-font-scale", scale);
+    dom.fontBtns.forEach(function (btn) {
+      btn.setAttribute("aria-pressed", String(btn.dataset.scale === scale));
+    });
+  }
+
+  function bindEvents() {
+    dom.chatForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      handleSendMessage(dom.userInput.value);
+    });
+
+    dom.chatMessages.addEventListener("click", function (event) {
+      const btn = event.target.closest(".quick-btn");
+      if (!btn) return;
+      const topic = btn.dataset.quickTopic;
+      if (topic) {
+        handleSendMessage(topic, expandQuickTopicPrompt(topic));
+      }
+    });
+
+    if (dom.floatingTasyBtn) {
+      dom.floatingTasyBtn.addEventListener("click", function () {
+        showTasyToast("Step Out! 嗨 STAY，今天想了解 Stray Kids 的什麼資訊呢？");
+      });
+    }
+
+    dom.themeToggleBtn.addEventListener("click", toggleTheme);
+
+    dom.fontBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        applyFontScale(btn.dataset.scale);
+      });
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    dom.floatingTasyBtn = document.getElementById("floatingTasyBtn");
+    dom.tasyToast = document.getElementById("tasyToast");
+    dom.desktopCharacterBox = document.getElementById("desktopCharacterBox");
+    dom.statusBar = document.getElementById("statusBar");
+    dom.statusText = document.getElementById("statusText");
+    dom.chatMessages = document.getElementById("chatMessages");
+    dom.chatForm = document.getElementById("chatForm");
+    dom.userInput = document.getElementById("userInput");
+    dom.voiceBtn = document.getElementById("voiceBtn");
+    dom.sendBtn = document.getElementById("sendBtn");
+    dom.themeToggleBtn = document.getElementById("themeToggleBtn");
+    dom.fontBtns = Array.from(document.querySelectorAll(".font-btn"));
+
+    if (dom.floatingTasyBtn) {
+      renderImageWithFallback(
+        dom.floatingTasyBtn,
+        AVATAR_IMG_PATH,
+        createTasyAvatarSvg("floating-tasy"),
+        "漂浮的 TASY 小精靈"
+      );
+    }
+
+    renderImageWithFallback(
+      dom.desktopCharacterBox,
+      CHARACTER_IMG_PATH,
+      createTasyCharacterSvg(),
+      "TASY 去背形象圖"
+    );
+
+    bindEvents();
+    setupVoiceRecognition();
+
+    appendMessage(
+      "bot",
+      "Step Out! 嗨 STAY，今天想了解 Stray Kids 的什麼資訊呢？",
+      { showQuickActions: true }
+    );
+  });
+})();
+  </script>
+<div id="drawerBackdrop" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <h2 id="drawerTitle" class="drawer-title">收藏筆記</h2>
+        <div style="display:flex;gap:6px;">
+          <button type="button" id="copyBookmarksBtn" class="drawer-close" style="display:none;">複製全部</button>
+          <button type="button" id="drawerCloseBtn" class="drawer-close">關閉</button>
+        </div>
+      </div>
+      <div id="drawerBody"></div>
+    </div>
+  </div>
+
+  <script id="tasy-v9-3-module">
+  (function () {
+    const BOOKMARK_KEY = "tasy_stay_bookmarks_v1";
+    const CHECKLIST_KEY = "tasy_stay_checklist_v1";
+    const DEFAULT_CHECKLIST = [
+      { id: "lightstick", label: "確認官方手燈電量與藍牙連線", done: false },
+      { id: "ticket", label: "核對演出日期、場館與官方票券資訊", done: false },
+      { id: "fanchant", label: "複習代表主打歌應援口號（Fanchant）", done: false },
+      { id: "merch", label: "確認 JYP Shop／現場周邊與小卡收納", done: false }
+    ];
+    const MEMBERS = [
+      { name: "Bang Chan 方燦", role: "隊長｜3RACHA 製作人", tags: ["3RACHA", "製作"], skzoo: "Wolf Chan", desc: "統籌編曲與概念方向，英語流利，兼具穩重領導力與照顧成員的細節。" },
+      { name: "Lee Know 李旻浩", role: "主舞／副唱", tags: ["舞蹈", "主唱"], skzoo: "Leebit", desc: "舞蹈線條俐落、舞台控場穩健；私下是幽默冷面笑匠與資深貓奴。" },
+      { name: "Changbin 徐彰彬", role: "3RACHA Rapper", tags: ["3RACHA", "Rap"], skzoo: "DWAEKKI", desc: "咬字與節奏爆發力強，作詞功力深厚，也是團隊氣氛帶動者。" },
+      { name: "Hyunjin 黃鉉辰", role: "舞擔／Rapper", tags: ["舞蹈", "Rap"], skzoo: "Jiniret", desc: "肢體張力與鏡頭掌控突出，熱愛繪畫與視覺創作，藝術氣質鮮明。" },
+      { name: "HAN 韓知城", role: "3RACHA 全能 ACE", tags: ["3RACHA", "Rap", "主唱"], skzoo: "QUOKKA", desc: "Rap、Vocal 與詞曲創作三棲，舞台切換自如，創作能量豐沛。" },
+      { name: "Felix 李龍馥", role: "舞擔／低音 Rap", tags: ["舞蹈", "Rap"], skzoo: "BbokAri", desc: "標誌性低沉嗓音搭配明亮笑容，喜歡烘焙與參與公益，反差感強烈。" },
+      { name: "Seungmin 金昇玟", role: "主唱", tags: ["主唱"], skzoo: "PuppyM", desc: "音色乾淨通透、情感拿捏細膩，現場穩定度高，常以冷靜吐槽製造笑點。" },
+      { name: "I.N 梁精寅", role: "忙內主唱", tags: ["主唱"], skzoo: "FoxI.Ny", desc: "從青澀忙內一路進化為極具舞台張力的主唱，笑容辨識度與感染力強。" }
+    ];
+    const QUIZ = [
+      {
+        q: "聽 Stray Kids 的歌時，常常覺得「怎麼突然轉調又超上頭！」他們的核心製作小隊是哪一個？",
+        opts: ["A. 3RACHA", "B. 5RACHA", "C. 2RACHA"],
+        ans: 0,
+        tip: "由 Bang Chan、Changbin、HAN 組成的創作小隊，很多代表曲的骨架都從這裡誕生！"
+      },
+      {
+        q: "下列哪一組「成員 — SKZOO」配對是正確的？",
+        opts: ["A. Felix — Leebit", "B. HAN — QUOKKA", "C. Seungmin — Jiniret"],
+        ans: 1,
+        tip: "QUOKKA（短尾矮袋鼠）就是 HAN；Leebit 是 Lee Know，Jiniret 則是 Hyunjin。"
+      },
+      {
+        q: "舞台上氣場全開、低音砲一開口就讓人安靜的 Felix，私底下最常被 STAY 聯想到哪種日常畫面？",
+        opts: ["A. 烘焙與暖心小舉動", "B. 每天只喝黑咖啡不講話", "C. 隨身帶算盤算帳"],
+        ans: 0,
+        tip: "舞台上的強烈反差正是 Stray Kids 讓人越看越深陷的原因之一。"
+      },
+      {
+        q: "剛認識 Stray Kids 時，最推薦先從哪一種內容開始補，比較快分清楚誰是誰？",
+        opts: ["A. 只聽純伴奏", "B. 綜藝／團綜與舞台花絮", "C. 只看文字訪談"],
+        ans: 1,
+        tip: "互動跟吐槽最能看出每個人真實的節奏感，比單看照片快很多。"
+      },
+      {
+        q: "準備看演出或跟應援場時，出發前「最不需要」優先確認的是哪一項？",
+        opts: ["A. 官方手燈電量與連線", "B. 票券場次與入場時間", "C. 自己家冰箱還剩幾顆蛋"],
+        ans: 2,
+        tip: "冰箱可以等散場再煩惱，手燈跟票券才是救命等級。"
+      }
+    ];
+
+    function safeGet(key, fallback) {
+      try { return JSON.parse(localStorage.getItem(key) || "null") ?? fallback; } catch (e) { return fallback; }
+    }
+    function safeSet(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+    }
+    function readBookmarks() { return safeGet(BOOKMARK_KEY, []); }
+    function writeBookmarks(list) {
+      safeSet(BOOKMARK_KEY, list);
+      const badge = document.getElementById("bookmarkCount");
+      if (badge) badge.textContent = String(list.length);
+    }
+
+    function renderMembersTab(activeTag) {
+      const panel = document.getElementById("tab-members");
+      if (!panel) return;
+      const tags = ["全部", "3RACHA", "舞蹈", "Rap", "主唱"];
+      const filtered = activeTag === "全部" ? MEMBERS : MEMBERS.filter(m => m.tags.includes(activeTag));
+      panel.innerHTML =
+        '<div class="info-card" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">' +
+          '<div><h3>🌟 Stray Kids 8 位成員個人檔案</h3><p>聚焦音樂定位、舞台魅力與性格特色（搭配 SKZOO 角色參考）</p></div>' +
+          '<div class="filter-row">' +
+            tags.map(t => '<button type="button" class="filter-chip ' + (t === activeTag ? "active" : "") + '" data-tag="' + t + '">' + t + '</button>').join("") +
+          '</div>' +
+        '</div>' +
+        '<div class="member-grid">' +
+          filtered.map(m =>
+            '<div class="member-card"><div class="member-name">' + m.name + '</div><div class="member-meta">' + m.role + '｜SKZOO: ' + m.skzoo + '</div><p class="member-desc">' + m.desc + '</p></div>'
+          ).join("") +
+        '</div>';
+      panel.querySelectorAll(".filter-chip").forEach(chip => {
+        chip.addEventListener("click", () => renderMembersTab(chip.dataset.tag));
+      });
+    }
+
+    function renderGuideTab() {
+      const panel = document.getElementById("tab-guide");
+      if (!panel) return;
+      panel.innerHTML =
+        '<div class="info-card"><h3>🎧 新粉入坑方向</h3><p>想先感受強烈節奏與製作特色，可從代表主打歌與 3RACHA 創作曲開始；想認識團魂可看綜藝與舞台花絮。</p></div>' +
+        '<div class="info-card"><h3>📣 應援與觀演小提醒</h3><p>出發前先確認官方手燈電量、藍牙連線與票券場次；切回「TASY 問答」可直接請 TASY 整理應援口號（Fanchant）。</p></div>' +
+        '<div class="info-card"><h3>🔗 官方資訊查詢</h3><p>最新回歸時程、巡演公告與周邊販售，請以 Stray Kids 官方社群（X/Twitter、Instagram、FANS App）及 JYP Shop 為準。</p></div>';
+    }
+
+    function getStayTitle(score, total) {
+      if (score <= 2) {
+        return {
+          badge: "剛踏進門口的小萌新",
+          msg: "才剛開始就敢挑戰，已經很棒了！挑一首主打歌循環一下再回來。"
+        };
+      }
+      if (score <= 4) {
+        return {
+          badge: "潛力股 STAY",
+          msg: "基礎雷達已經開通，再看幾支團綜就會進入停不下來的階段。"
+        };
+      }
+      return {
+        badge: "認證雷達全開",
+        msg: "新粉畢業預備軍！下次可以直接挑戰認聲或記應援口號。"
+      };
+    }
+
+    function renderQuizTab() {
+      const panel = document.getElementById("tab-quiz");
+      if (!panel) return;
+      let score = 0, answered = 0;
+
+      panel.innerHTML =
+        '<div class="info-card">' +
+          '<h3>✨ STAY 小測驗（新粉友善版）</h3>' +
+          '<p id="quizScoreText">進度：0 / ' + QUIZ.length + ' 題｜目前答對：0 題</p>' +
+          '<div id="quizResultBox" style="margin-top:10px;"></div>' +
+        '</div>' +
+        QUIZ.map((item, qi) =>
+          '<div class="info-card" data-qi="' + qi + '">' +
+            '<h3>Q' + (qi + 1) + '. ' + item.q + '</h3>' +
+            item.opts.map((opt, oi) => '<button type="button" class="quiz-option" data-oi="' + oi + '">' + opt + '</button>').join("") +
+            '<div class="quiz-explain" style="display:none;margin-top:10px;font-size:0.86rem;opacity:0.92;"></div>' +
+          '</div>'
+        ).join("");
+
+      function updateResultCard() {
+        const box = document.getElementById("quizResultBox");
+        if (!box) return;
+        if (answered < QUIZ.length) {
+          box.innerHTML = "";
+          return;
+        }
+        const t = getStayTitle(score, QUIZ.length);
+        box.innerHTML =
+          '<div style="padding:12px 14px;border-radius:14px;background:var(--card-right-bg);border:1.5px solid var(--accent-yellow);">' +
+            '<div style="font-weight:900;font-size:0.98rem;">🏆 你的稱號：' + t.badge + '（' + score + ' / ' + QUIZ.length + '）</div>' +
+            '<div style="margin-top:4px;font-size:0.88rem;">' + t.msg + '</div>' +
+            '<button type="button" class="filter-chip active" id="retryQuizBtn" style="margin-top:10px;">↻ 再測一次</button>' +
+          '</div>';
+        const retryBtn = document.getElementById("retryQuizBtn");
+        if (retryBtn) retryBtn.addEventListener("click", renderQuizTab);
+      }
+
+      panel.querySelectorAll(".info-card[data-qi]").forEach(card => {
+        const qi = Number(card.dataset.qi), item = QUIZ[qi], ans = item.ans;
+        const explain = card.querySelector(".quiz-explain");
+        let locked = false;
+        card.querySelectorAll(".quiz-option").forEach(btn => {
+          btn.addEventListener("click", () => {
+            if (locked) return;
+            locked = true;
+            answered += 1;
+            const oi = Number(btn.dataset.oi);
+            const isRight = oi === ans;
+            if (isRight) {
+              btn.classList.add("correct");
+              score += 1;
+            } else {
+              btn.classList.add("wrong");
+              const rightBtn = card.querySelector('.quiz-option[data-oi="' + ans + '"]');
+              if (rightBtn) rightBtn.classList.add("correct");
+            }
+            if (explain) {
+              explain.style.display = "block";
+              explain.textContent = (isRight ? "✅ 答對了！" : "💡 差一點！") + " " + item.tip;
+            }
+            const txt = document.getElementById("quizScoreText");
+            if (txt) txt.textContent = "進度：" + answered + " / " + QUIZ.length + " 題｜目前答對：" + score + " 題";
+            updateResultCard();
+          });
+        });
+      });
+    }
+
+    function initTabs() {
+      const btns = Array.from(document.querySelectorAll(".tab-btn"));
+      const inputBar = document.querySelector(".chat-input-bar");
+      btns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const target = btn.dataset.tab;
+          btns.forEach(b => {
+            const active = b === btn;
+            b.classList.toggle("active", active);
+            b.setAttribute("aria-selected", String(active));
+          });
+          ["chat", "members", "guide", "quiz"].forEach(k => {
+            const el = document.getElementById("tab-" + k);
+            if (el) el.classList.toggle("active", k === target);
+          });
+          if (target === "quiz") {
+            const qp = document.getElementById("tab-quiz");
+            if (qp && !qp.querySelector("[data-qi]")) renderQuizTab();
+          }
+          if (inputBar) inputBar.style.display = target === "chat" ? "" : "none";
+        });
+      });
+    }
+
+    function syncSaveButtonsOnce() {
+      const list = readBookmarks();
+      const badge = document.getElementById("bookmarkCount");
+      if (badge) badge.textContent = String(list.length);
+      document.querySelectorAll("#chatMessages .msg-row.bot").forEach(row => {
+        const bubble = row.querySelector(".msg-bubble");
+        const col = row.querySelector(".msg-content-col");
+        if (!bubble || !col) return;
+        let btn = col.querySelector(".save-msg-btn");
+        if (!btn) {
+          btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "save-msg-btn";
+          col.appendChild(btn);
+        }
+        const txt = bubble.textContent.trim();
+        const saved = !!txt && list.includes(txt);
+        btn.dataset.saved = saved ? "1" : "0";
+        btn.textContent = saved ? "✅ 已收藏（點此取消）" : "⭐ 收藏這則筆記";
+      });
+    }
+
+    document.addEventListener("click", function (e) {
+      const btn = e.target.closest && e.target.closest(".save-msg-btn");
+      if (!btn) return;
+      const row = btn.closest(".msg-row.bot");
+      const bubble = row && row.querySelector(".msg-bubble");
+      const txt = bubble && bubble.textContent.trim();
+      if (!txt) return;
+      const list = readBookmarks();
+      const idx = list.indexOf(txt);
+      if (idx >= 0) list.splice(idx, 1); else list.unshift(txt);
+      writeBookmarks(list.slice(0, 30));
+      syncSaveButtonsOnce();
+    });
+
+    const backdrop = document.getElementById("drawerBackdrop");
+    const drawerTitle = document.getElementById("drawerTitle");
+    const drawerBody = document.getElementById("drawerBody");
+    const copyBtn = document.getElementById("copyBookmarksBtn");
+    const closeBtn = document.getElementById("drawerCloseBtn");
+
+    function openDrawer(mode) {
+      if (!backdrop || !drawerBody || !drawerTitle) return;
+      drawerBody.innerHTML = "";
+      if (copyBtn) copyBtn.style.display = "none";
+      if (mode === "bookmarks") {
+        drawerTitle.textContent = "⭐ STAY 收藏筆記";
+        const items = readBookmarks();
+        if (!items.length) {
+          drawerBody.innerHTML = '<p style="opacity:0.8;font-size:0.9rem;">還沒有收藏的回答喔！點擊 TASY 回覆下方的「⭐ 收藏這則筆記」就能存起來。</p>';
+        } else {
+          if (copyBtn) copyBtn.style.display = "";
+          items.forEach((txt, idx) => {
+            const div = document.createElement("div");
+            div.className = "bookmark-item";
+            const p = document.createElement("div");
+            p.textContent = (idx + 1) + ". " + txt;
+            const actions = document.createElement("div");
+            actions.style.display = "flex"; actions.style.justifyContent = "flex-end";
+            const del = document.createElement("button");
+            del.type = "button"; del.className = "drawer-close"; del.textContent = "取消收藏";
+            del.addEventListener("click", () => {
+              const next = readBookmarks(); next.splice(idx, 1);
+              writeBookmarks(next); syncSaveButtonsOnce(); openDrawer("bookmarks");
+            });
+            actions.appendChild(del); div.appendChild(p); div.appendChild(actions);
+            drawerBody.appendChild(div);
+          });
+        }
+      } else {
+        drawerTitle.textContent = "✅ 演唱會與應援準備清單";
+        const list = safeGet(CHECKLIST_KEY, DEFAULT_CHECKLIST);
+        list.forEach(item => {
+          const label = document.createElement("label");
+          label.className = "checklist-item";
+          const cb = document.createElement("input");
+          cb.type = "checkbox"; cb.checked = !!item.done;
+          cb.addEventListener("change", () => { item.done = cb.checked; safeSet(CHECKLIST_KEY, list); });
+          const span = document.createElement("span"); span.textContent = item.label;
+          label.appendChild(cb); label.appendChild(span); drawerBody.appendChild(label);
+        });
+      }
+      backdrop.classList.add("open");
+    }
+
+    const bBtn = document.getElementById("bookmarksBtn");
+    const cBtn = document.getElementById("checklistBtn");
+    if (bBtn) bBtn.addEventListener("click", () => openDrawer("bookmarks"));
+    if (cBtn) cBtn.addEventListener("click", () => openDrawer("checklist"));
+    if (closeBtn) closeBtn.addEventListener("click", () => backdrop.classList.remove("open"));
+    if (backdrop) backdrop.addEventListener("click", e => { if (e.target === backdrop) backdrop.classList.remove("open"); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && backdrop) backdrop.classList.remove("open"); });
+    if (copyBtn) copyBtn.addEventListener("click", () => {
+      const text = readBookmarks().map((t, i) => (i + 1) + ". " + t).join("\n\n");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => { copyBtn.textContent = "已複製"; setTimeout(() => copyBtn.textContent = "複製全部", 1500); });
+      }
+    });
+
+        renderMembersTab("全部");
+    renderGuideTab();
+    renderQuizTab();
+    initTabs();
+    window.tasySyncSaveButtons = syncSaveButtonsOnce;
+    setTimeout(syncSaveButtonsOnce, 150);
+    window.addEventListener("DOMContentLoaded", function () {
+      renderMembersTab("全部");
+      renderGuideTab();
+      renderQuizTab();
+      initTabs();
+      syncSaveButtonsOnce();
+    });
+  })();
+  </script>
+</body>
+</html>
